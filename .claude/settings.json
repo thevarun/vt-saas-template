@@ -1,6 +1,7 @@
 {
   "enabledPlugins": {
     "commit-commands@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
     "product-factory@vt-spells": true
   }
 }
