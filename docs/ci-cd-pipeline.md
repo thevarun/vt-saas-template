@@ -275,7 +275,7 @@ pnpm test:e2e
 3. Push branch: `git push origin feature/my-feature`
 4. Create PR: `gh pr create --title "Add Feature" --body "Description"`
 5. Wait for CI checks to pass
-6. Check Vercel preview deployment
+6. For a UI change, look at it on a [preview deploy](deployment-guide.md#preview-deploys)
 7. Request review and merge
 
 ### Fixing Failed CI
@@ -370,7 +370,7 @@ gh secret list
 2. Go to "Environment Variables"
 3. Add variable for each environment:
    - Production (main branch)
-   - Preview (all PRs)
+   - Preview (`preview/` branches)
    - Development (local dev)
 
 **Note:** Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser.

@@ -4,9 +4,21 @@
 
 > Uses **pnpm** (`pnpm@10.16.1`). See also [ci-cd-pipeline.md](./ci-cd-pipeline.md) and [ci-cd-troubleshooting.md](./ci-cd-troubleshooting.md).
 
+## Preview deploys
+
+Vercel bills every build, and CI already builds each PR, so `vercel.json` deploys only `main` and `preview/**`. A push to `main` that only changes docs (Markdown in `docs/` or the repo root, `.claude/`, `.github/`) is skipped too. To look at a branch on Vercel, push a fresh commit of it to a `preview/` branch (Vercel ignores a commit it has already seen):
+
+```bash
+SHA=$(git commit-tree 'HEAD^{tree}' -p HEAD -m "chore: preview")
+git push origin "${SHA}:refs/heads/preview/<short-name>"
+git push origin --delete preview/<short-name>   # when you are done
+```
+
+To go back to a preview for every PR, remove `git.deploymentEnabled` from `vercel.json`.
+
 ## Platform
 
-Deploys to **Vercel**. Preview deploys on PRs; production deploys on merge to `main`. Production build runs `pnpm build`, which (only when `VERCEL_ENV=production`) runs migrations before `next build` and, in `postbuild`, registers a Sentry release deploy.
+Deploys to **Vercel**. Production deploys on merge to `main`; previews are on request (below). Production build runs `pnpm build`, which (only when `VERCEL_ENV=production`) runs migrations before `next build` and, in `postbuild`, registers a Sentry release deploy.
 
 ## CI/CD pipeline
 
