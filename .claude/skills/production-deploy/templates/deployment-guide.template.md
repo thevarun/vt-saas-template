@@ -6,7 +6,7 @@
 
 ## Deployment Platform
 
-{PROJECT_NAME} deploys to **Vercel** via Git Integration. Pushes to `main` trigger automatic production deployments. PR branches get preview deployments.
+{PROJECT_NAME} deploys to **Vercel** via Git Integration. Pushes to `main` trigger automatic production deployments. Only `preview/` branches get preview deployments (`vercel.json`), because every build is billed.
 
 **Vercel project:** `{vercel-project-name}` — env vars scoped per environment.
 

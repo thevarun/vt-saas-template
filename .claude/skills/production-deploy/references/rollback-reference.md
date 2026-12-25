@@ -27,7 +27,7 @@ Use when a preview has been manually verified and you want it live without re-pu
 **When to use which:**
 - Incident just happened, last good known deploy is the previous one → `vercel rollback` (no args).
 - Bug in last two deploys, third was good → `vercel rollback <specific-url>`.
-- Ready to ship a fix that's on a PR preview → `vercel promote <preview-url>`.
+- Ready to ship a fix that's on a preview → `vercel promote <preview-url>`.
 
 ---
 

@@ -4,5 +4,13 @@
       "path": "/api/cron/memory-extraction",
       "schedule": "*/5 * * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "preview/**": true
+    }
+  },
+  "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" = main ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ':(exclude,glob)docs/**/*.md' ':(exclude)_bmad-output' ':!.claude' ':!.github' ':(exclude,glob)*.md' || exit 1"
 }

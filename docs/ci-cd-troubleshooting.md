@@ -249,6 +249,9 @@ Error: Failed to upload source maps to Sentry
 PR comment shows "Deployment failed" or no preview URL.
 
 **Solution:**
+
+No preview at all is expected: only `preview/` branches get one ([how](deployment-guide.md#preview-deploys)). If a requested preview fails:
+
 1. Check Vercel dashboard for error logs
 2. Verify environment variables in Vercel project settings
 3. Check build logs for specific errors
